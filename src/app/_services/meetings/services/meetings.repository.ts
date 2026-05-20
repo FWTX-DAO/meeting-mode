@@ -6,6 +6,7 @@ import type {
   CreateMeetingInput,
   UpdateMeetingInput,
   MeetingWithAuthor,
+  MeetingStatus,
 } from "../types";
 
 async function findById(id: string): Promise<MeetingNote | undefined> {
@@ -46,15 +47,16 @@ async function findByIdWithAuthor(
     .leftJoin(users, eq(meetingNotes.authorId, users.id))
     .where(eq(meetingNotes.id, id))
     .limit(1);
-  return rows[0];
+  return rows[0] as MeetingWithAuthor | undefined;
 }
 
 async function findAll(): Promise<MeetingWithAuthor[]> {
-  return db
+  const rows = await db
     .select(meetingSelectFields)
     .from(meetingNotes)
     .leftJoin(users, eq(meetingNotes.authorId, users.id))
     .orderBy(desc(meetingNotes.date));
+  return rows as MeetingWithAuthor[];
 }
 
 async function create(

@@ -22,7 +22,7 @@ export default function LiveMeetingPage({
 
   const [transcriptDraft, setTranscriptDraft] = useState("");
   const [lastSaved, setLastSaved] = useState<string>("");
-  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const saveTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     if (meeting?.transcriptText && !transcriptDraft) {
